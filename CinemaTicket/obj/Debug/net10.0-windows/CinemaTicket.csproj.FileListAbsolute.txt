@@ -1,0 +1,14 @@
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.AssemblyInfoInputs.cache
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.AssemblyInfo.cs
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.csproj.CoreCompileInputs.cache
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\bin\Debug\net10.0-windows\CinemaTicket.exe
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\bin\Debug\net10.0-windows\CinemaTicket.deps.json
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\bin\Debug\net10.0-windows\CinemaTicket.runtimeconfig.json
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\bin\Debug\net10.0-windows\CinemaTicket.dll
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\bin\Debug\net10.0-windows\CinemaTicket.pdb
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.dll
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\refint\CinemaTicket.dll
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.pdb
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\CinemaTicket.genruntimeconfig.cache
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0-windows\ref\CinemaTicket.dll

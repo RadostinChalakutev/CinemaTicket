@@ -1,0 +1,4 @@
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0\CinemaTicket.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0\CinemaTicket.AssemblyInfoInputs.cache
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0\CinemaTicket.AssemblyInfo.cs
+C:\Users\Radostin Chalakutev\RiderProjects\CinemaTicket\CinemaTicket\obj\Debug\net10.0\CinemaTicket.csproj.CoreCompileInputs.cache
