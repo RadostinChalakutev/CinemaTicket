@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace CinemaTicketSystem;
+namespace CinemaTicket;
 
 internal static class Program
 {

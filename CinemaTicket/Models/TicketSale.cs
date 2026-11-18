@@ -1,6 +1,6 @@
 using System;
 
-namespace CinemaTicketSystem.Models;
+namespace CinemaTicket.Models;
 
 public class TicketSale
 {
@@ -27,7 +27,7 @@ public class TicketSale
         return $"{SaleDate:HH:mm:ss} | " +
                $"{Movie} | " +
                $"{Zone} | " +
-               $"{TicketCount} билета | " +
+               $"{TicketCount} бр. | " +
                $"{TotalPrice:F2} лв.";
     }
 }

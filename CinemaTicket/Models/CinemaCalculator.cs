@@ -1,18 +1,27 @@
+
 using System;
 using System.Collections.Generic;
 
-namespace CinemaTicketSystem.Models;
+namespace CinemaTicket.Models;
 
 public static class CinemaCalculator
 {
+    // Calculate the price of one ticket
     public static double CalculateTicketPrice(
         double basePrice,
         string zone,
         bool has3D,
         bool hasStudentDiscount)
     {
+        if (basePrice <= 0)
+        {
+            throw new ArgumentException(
+                "Базовата цена трябва да е положителна.");
+        }
+
         double price = basePrice;
 
+        // Zone adjustment
         switch (zone)
         {
             case "Стандартен партер":
@@ -28,14 +37,16 @@ public static class CinemaCalculator
 
             default:
                 throw new ArgumentException(
-                    "Невалидна зона в киносалона.");
+                    "Невалидна зона!");
         }
 
+        // 3D glasses
         if (has3D)
         {
             price += 2.00;
         }
 
+        // Student discount
         if (hasStudentDiscount)
         {
             price *= 0.80;
@@ -47,16 +58,24 @@ public static class CinemaCalculator
             MidpointRounding.AwayFromZero);
     }
 
+    // Calculate total purchase price
     public static double CalculateTotalPrice(
         double pricePerTicket,
         int ticketCount)
     {
+        if (ticketCount < 1 || ticketCount > 10)
+        {
+            throw new ArgumentException(
+                "Броят билети трябва да е от 1 до 10.");
+        }
+
         return Math.Round(
             pricePerTicket * ticketCount,
             2,
             MidpointRounding.AwayFromZero);
     }
 
+    // Calculate statistics using a foreach loop
     public static void CalculateStatistics(
         List<TicketSale> sales,
         out int totalTickets,
@@ -73,16 +92,17 @@ public static class CinemaCalculator
             totalRevenue += sale.TotalPrice;
         }
 
-        if (sales.Count > 0)
-        {
-            averagePurchase = totalRevenue / sales.Count;
-        }
-
-        totalRevenue = Math.Round(totalRevenue, 2);
-
-        averagePurchase = Math.Round(
-            averagePurchase,
+        totalRevenue = Math.Round(
+            totalRevenue,
             2,
             MidpointRounding.AwayFromZero);
+
+        if (sales.Count > 0)
+        {
+            averagePurchase = Math.Round(
+                totalRevenue / sales.Count,
+                2,
+                MidpointRounding.AwayFromZero);
+        }
     }
 }

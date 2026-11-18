@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CinemaTicket")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+92295d48e6cd72cd4bf1c96cbb8b8fc6c58910ca")]
 [assembly: System.Reflection.AssemblyProductAttribute("CinemaTicket")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CinemaTicket")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

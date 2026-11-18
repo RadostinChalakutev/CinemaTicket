@@ -2,16 +2,19 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using CinemaTicketSystem.Models;
+using CinemaTicket.Models;
 
-namespace CinemaTicketSystem;
+namespace CinemaTicket;
 
 public partial class MainForm : Form
 {
+    // Initial cinema capacity
     private const int HallCapacity = 80;
 
+    // Available seats
     private int availableSeats = HallCapacity;
 
+    // Sales history
     private readonly List<TicketSale> sales = new();
 
     public MainForm()
@@ -20,9 +23,12 @@ public partial class MainForm : Form
         UpdateStatistics();
     }
 
-    private void BtnSell_Click(object? sender, EventArgs e)
+    // Sell tickets button event
+    private void BtnSell_Click(
+        object? sender,
+        EventArgs e)
     {
-        // Validate ticket count
+        // 1. Validate ticket count
         if (!int.TryParse(
                 txtTicketCount.Text.Trim(),
                 out int ticketCount))
@@ -37,11 +43,12 @@ public partial class MainForm : Form
             return;
         }
 
-        // Validate purchase limit
+        // 2. Validate ticket limit
         if (ticketCount < 1 || ticketCount > 10)
         {
             MessageBox.Show(
-                "Можете да закупите от 1 до 10 билета!",
+                "В една покупка можете да закупите " +
+                "от 1 до 10 билета!",
                 "Невалиден брой",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
@@ -50,11 +57,11 @@ public partial class MainForm : Form
             return;
         }
 
-        // Check remaining seats
+        // 3. Check available seats
         if (ticketCount > availableSeats)
         {
             MessageBox.Show(
-                $"Няма достатъчно свободни места!\n\n" +
+                "Няма достатъчно свободни места!\n\n" +
                 $"Заявени билети: {ticketCount}\n" +
                 $"Свободни места: {availableSeats}",
                 "Недостатъчно места",
@@ -64,12 +71,12 @@ public partial class MainForm : Form
             return;
         }
 
-        // Validate movie selection
+        // 4. Validate selected movie
         if (cmbMovie.SelectedIndex < 0 ||
             cmbMovie.SelectedIndex > 2)
         {
             MessageBox.Show(
-                "Моля, изберете прожекция!",
+                "Моля, изберете филмова прожекция!",
                 "Липсваща прожекция",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
@@ -77,7 +84,7 @@ public partial class MainForm : Form
             return;
         }
 
-        // Determine base price
+        // 5. Determine base ticket price
         double basePrice = cmbMovie.SelectedIndex switch
         {
             0 => 12.00,
@@ -86,7 +93,7 @@ public partial class MainForm : Form
             _ => 0.00
         };
 
-        // Determine zone
+        // 6. Determine selected zone
         string zone;
 
         if (rbVip.Checked)
@@ -102,7 +109,7 @@ public partial class MainForm : Form
             zone = "Стандартен партер";
         }
 
-        // Calculate ticket price
+        // 7. Calculate price per ticket
         double pricePerTicket =
             CinemaCalculator.CalculateTicketPrice(
                 basePrice,
@@ -110,13 +117,13 @@ public partial class MainForm : Form
                 chk3D.Checked,
                 chkStudent.Checked);
 
-        // Calculate purchase total
+        // 8. Calculate final purchase price
         double totalPrice =
             CinemaCalculator.CalculateTotalPrice(
                 pricePerTicket,
                 ticketCount);
 
-        // Create sale
+        // 9. Create sale object
         TicketSale sale = new TicketSale
         {
             Movie = cmbMovie.SelectedItem?.ToString()
@@ -139,20 +146,24 @@ public partial class MainForm : Form
             SaleDate = DateTime.Now
         };
 
-        // Store sale and update seats
+        // 10. Save sale in the collection
         sales.Add(sale);
+
+        // 11. Reduce available seats
         availableSeats -= ticketCount;
 
-        // Display sale in ListBox
+        // 12. Add sale to ListBox
         lstSales.Items.Add(sale);
-        lstSales.SelectedIndex = lstSales.Items.Count - 1;
 
-        // Update statistics
+        lstSales.SelectedIndex =
+            lstSales.Items.Count - 1;
+
+        // 13. Update statistics
         UpdateStatistics();
 
-        // Show confirmation
+        // 14. Show purchase confirmation
         MessageBox.Show(
-            $"Продажбата е успешна!\n\n" +
+            "Продажбата е успешна!\n\n" +
             $"Прожекция: {sale.Movie}\n" +
             $"Зона: {sale.Zone}\n" +
             $"Брой билети: {sale.TicketCount}\n" +
@@ -163,24 +174,25 @@ public partial class MainForm : Form
             MessageBoxButtons.OK,
             MessageBoxIcon.Information);
 
-        // Prepare next sale
+        // 15. Reset input
         txtTicketCount.Text = "1";
         txtTicketCount.Focus();
 
-        // Disable sales when hall is full
+        // 16. Check if the hall is full
         if (availableSeats == 0)
         {
             btnSell.Enabled = false;
             btnSell.Text = "НЯМА СВОБОДНИ МЕСТА";
 
             MessageBox.Show(
-                "Всички 80 места са продадени!",
+                "Всички 80 места в залата са продадени!",
                 "Залата е запълнена",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
     }
 
+    // Update cinema statistics
     private void UpdateStatistics()
     {
         CinemaCalculator.CalculateStatistics(
